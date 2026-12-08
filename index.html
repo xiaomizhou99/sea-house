@@ -223,6 +223,8 @@ body{
 .orb.paper{left:2%;top:12%;--s:92px;--d:9s}
 .orb.song{right:1%;top:31%;--s:86px;--d:7.4s}
 .orb.tv{right:12%;bottom:6%;--s:96px;--d:8.6s}
+.orb.fish{left:3%;bottom:17%;--s:84px;--d:10s}
+.orb.fish .tag{letter-spacing:.10em}
 
 /* 装饰小泡泡 */
 .mini{
@@ -542,20 +544,22 @@ body{
       <span class="tag">心 事 纸 团</span>
     </button>
 
-    <!-- 泡泡二：音符 -->
-    <button class="orb song" data-open="song" aria-label="他的歌">
+    <!-- 泡泡二：礼盒 -->
+    <button class="orb song" data-open="song" aria-label="衍生周边">
       <span class="ball">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#dff8ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M9.5 17.2V6.4l8-1.8v10.6"/>
-          <ellipse cx="7.3" cy="17.4" rx="2.2" ry="1.8"/>
-          <ellipse cx="15.3" cy="15.2" rx="2.2" ry="1.8"/>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#dff8ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3.4" y="9.2" width="17.2" height="11" rx="1.8"/>
+          <path d="M3.4 12.8h17.2"/>
+          <path d="M12 9.2v11"/>
+          <path d="M12 9.2c-1.7-3.7-6.2-4.3-6.2-1.5 0 2 2.9 1.5 6.2 1.5z"/>
+          <path d="M12 9.2c1.7-3.7 6.2-4.3 6.2-1.5 0 2-2.9 1.5-6.2 1.5z"/>
         </svg>
       </span>
-      <span class="tag">他 的 歌</span>
+      <span class="tag">衍 生 周 边</span>
     </button>
 
-    <!-- 泡泡三：小电视 -->
-    <button class="orb tv" data-open="tv" aria-label="直播回放">
+    <!-- 泡泡三：片段 -->
+    <button class="orb tv" data-open="tv" aria-label="直播片段">
       <span class="ball">
         <svg viewBox="0 0 24 24" fill="none" stroke="#dff8ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
           <rect x="3.2" y="7.4" width="17.6" height="12.4" rx="2.6"/>
@@ -563,7 +567,21 @@ body{
           <path d="M11.2 11.3c0-.5.6-.9 1-.6l3 2c.5.3.5 1 0 1.3l-3 2c-.4.3-1 0-1-.6z" stroke-width="1.4"/>
         </svg>
       </span>
-      <span class="tag">直 播 回 放</span>
+      <span class="tag">直 播 片 段</span>
+    </button>
+
+    <!-- 泡泡四：他留给你们的话 -->
+    <button class="orb fish" data-open="fish" aria-label="小鱼有话说">
+      <span class="ball">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#dff8ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.4 12.6c0 3.1-3.7 5.6-8.2 5.6-1 0-2-.1-2.9-.4l-4.2 1.7 1.3-3.1C4.9 15.1 3.8 13.5 3.8 11.8c0-3.1 3.7-5.6 8.2-5.6s8.4 2.5 8.4 5.6z"/>
+          <path d="M8.6 10.8c.6 1.9 1 2.9 1.4 3.6" opacity=".0"/>
+          <circle cx="9" cy="12.4" r=".9" fill="#dff8ff" stroke="none"/>
+          <circle cx="12.2" cy="12.4" r=".9" fill="#dff8ff" stroke="none"/>
+          <circle cx="15.4" cy="12.4" r=".9" fill="#dff8ff" stroke="none"/>
+        </svg>
+      </span>
+      <span class="tag">小 鱼 有 话 说</span>
     </button>
   </div>
 
@@ -675,8 +693,12 @@ function openSheet(kind){
     refreshCloud();
     clearInterval(cloudTimer);
     cloudTimer = setInterval(refreshCloud, 20000); }
-  if (kind === 'song'){ sTitle.textContent = '他的歌'; sSub.textContent = 'SONGS & COVERS'; renderSongs(); }
-  if (kind === 'tv'){ sTitle.textContent = '直播回放'; sSub.textContent = 'REPLAY & CLIPS'; renderVideos(); }
+  if (kind === 'song'){ sTitle.textContent = '衍生周边'; sSub.textContent = 'MERCH & GOODS'; renderSongs(); }
+  if (kind === 'tv'){ sTitle.textContent = '直播片段'; sSub.textContent = 'LIVE CLIPS'; renderVideos(); }
+  if (kind === 'fish'){ sTitle.textContent = '小鱼有话说'; sSub.textContent = 'WORDS FOR YOU'; renderFish();
+    refreshCloud();
+    clearInterval(cloudTimer);
+    cloudTimer = setInterval(refreshCloud, 20000); }
   sBody.scrollTop = 0;
   sheet.classList.add('on');
   scrim.classList.add('on');
@@ -741,20 +763,20 @@ function esc(s){
 }
 
 function cloudBadge(){
-  if (cloudState === 'ok') return '<span style="color:rgba(140,235,200,.75)">● 云端留言墙 · 所有人都能看到</span>';
+  if (cloudState === 'ok') return '<span style="color:rgba(140,235,200,.75)">● 云端已连接 · 所有人都能看到</span>';
   if (cloudState === 'offline') return '<span style="color:rgba(255,180,190,.72)">● 暂时连不上云端 · 仅本机可见</span>';
   return '<span style="opacity:.5">● 正在连接海底…</span>';
 }
 
 async function loadCloud(){
   try {
-    const r = await fetch(SB_URL + '/rest/v1/sea_notes?select=id,emoji,name,body,reply,owner,created_at&order=created_at.desc&limit=200', { headers: SB_HEAD });
+    const r = await fetch(SB_URL + '/rest/v1/sea_notes?select=id,emoji,name,body,reply,owner,kind,created_at&order=created_at.desc&limit=200', { headers: SB_HEAD });
     if (!r.ok){ cloudState = 'offline'; return; }
     const rows = await r.json();
     if (!Array.isArray(rows)){ cloudState = 'offline'; return; }
     notesCache = rows.map(x => ({
       id: x.id, emoji: x.emoji || '🌊', name: x.name || '',
-      body: x.body || '', reply: x.reply || '', owner: x.owner || '',
+      body: x.body || '', reply: x.reply || '', owner: x.owner || '', kind: x.kind || 'note',
       ts: Date.parse(x.created_at) || Date.now()
     }));
     cloudState = 'ok';
@@ -807,6 +829,114 @@ async function deleteNote(note){
   } catch(e){ return { ok: false, msg: '网络不通，删不掉' }; }
 }
 
+
+async function sendWord(text){
+  try {
+    const r = await fetch(SB_URL + '/rest/v1/rpc/sea_word', {
+      method: 'POST',
+      headers: Object.assign({ 'Content-Type': 'application/json' }, SB_HEAD),
+      body: JSON.stringify({ pwd: adminPwd, word_body: text, word_emoji: '🐟' })
+    });
+    if (r.ok){ await loadCloud(); return { ok: true }; }
+    const msg = await r.text();
+    if (msg.indexOf('口令') >= 0) return { ok: false, msg: '口令不对' };
+    return { ok: false, msg: '没发出去，稍后再试' };
+  } catch(e){ return { ok: false, msg: '网络不通，稍后再试' }; }
+}
+
+async function delWord(id){
+  try {
+    const r = await fetch(SB_URL + '/rest/v1/rpc/sea_delword', {
+      method: 'POST',
+      headers: Object.assign({ 'Content-Type': 'application/json' }, SB_HEAD),
+      body: JSON.stringify({ pwd: adminPwd, w_id: id })
+    });
+    if (r.ok){ await loadCloud(); return { ok: true }; }
+    return { ok: false, msg: '没删掉，稍后再试' };
+  } catch(e){ return { ok: false, msg: '网络不通，稍后再试' }; }
+}
+
+function renderFish(){
+  const keepText = (document.getElementById('wordText') || {}).value || '';
+  const words = notesCache.filter(n => (n.kind || 'note') === 'word').sort((a, b) => (b.ts || 0) - (a.ts || 0));
+  let html = '';
+  html += `<div style="text-align:center;font-size:10px;letter-spacing:.12em;padding:2px 0 12px">${cloudBadge()}</div>`;
+
+  if (adminMode){
+    html += `<div class="composer">
+      <textarea id="wordText" maxlength="300" placeholder="写下想对小鱼们说的话…">${esc(keepText)}</textarea>
+      <div class="row">
+        <span style="font-size:10.5px;color:rgba(160,215,235,.5);align-self:center">🐟 署名 他</span>
+        <button class="btn-throw" id="wordBtn">发出去</button>
+      </div>
+    </div>`;
+  }
+
+  html += `<div id="wordList">`;
+  if (!words.length){
+    html += emptyBlock('他还没开口', '等他留下第一句话');
+  } else {
+    words.forEach((w, i) => {
+      html += `
+        <div class="note word">
+          <div class="ava">${w.emoji || '🐟'}</div>
+          <div class="main">
+            <div class="who"><span>他</span><small>${fmtTime(w.ts)}</small></div>
+            <div class="txt">${esc(w.body).replace(/\n/g, '<br>')}</div>
+          </div>
+          ${adminMode ? `<div class="admin"><button class="del" data-delword="${w.id}">删掉</button></div>` : ''}
+        </div>`;
+    });
+  }
+  html += `</div>`;
+
+  if (!adminMode){
+    html += `<div style="text-align:center;padding:16px 0 8px">
+      <button id="adminToggle" style="background:none;border:0;color:rgba(160,215,235,.42);font-size:10px;letter-spacing:.22em;cursor:pointer">主 播 入 口</button>
+    </div>`;
+  } else {
+    html += `<div style="text-align:center;padding:16px 0 8px">
+      <button id="adminToggle" style="background:none;border:0;color:rgba(160,215,235,.42);font-size:10px;letter-spacing:.22em;cursor:pointer">主播模式 · 已开启（点此退出）</button>
+    </div>`;
+  }
+
+  sBody.innerHTML = html;
+
+  const btn = sBody.querySelector('#wordBtn');
+  if (btn){
+    btn.addEventListener('click', async () => {
+      const ta = sBody.querySelector('#wordText');
+      const text = ta.value.trim();
+      if (!text){ toast('写一句再发'); ta.focus(); return; }
+      btn.disabled = true;
+      const res = await sendWord(text);
+      renderFish();
+      if (res.ok) toast('这句话已经留在海底');
+      else toast(res.msg);
+    });
+  }
+
+  sBody.querySelectorAll('[data-delword]').forEach(b2 => {
+    let armed = false;
+    b2.addEventListener('click', async () => {
+      if (!armed){ armed = true; b2.classList.add('warn'); b2.textContent = '确认删？'; return; }
+      b2.disabled = true;
+      const res = await delWord(Number(b2.dataset.delword));
+      renderFish();
+      toast(res.ok ? '删掉了' : res.msg);
+    });
+  });
+
+  const t2 = sBody.querySelector('#adminToggle');
+  t2.addEventListener('click', () => {
+    if (adminMode){
+      adminMode = false; adminPwd = '';
+      sessionStorage.removeItem(LS_ADMIN);
+      renderFish();
+    } else openModal();
+  });
+}
+
 async function saveReply(note, text){
   // 云端笔记走 RPC（口令由服务端校验）
   if (note.id != null && String(note.id).indexOf('local-') < 0 && cloudState !== 'offline'){
@@ -833,13 +963,21 @@ async function refreshCloud(){
   const before = JSON.stringify(notesCache.map(n => [n.id, n.body, n.reply]));
   await loadCloud();
   const after = JSON.stringify(notesCache.map(n => [n.id, n.body, n.reply]));
-  if (before !== after && currentPanel === 'paper') renderPaper();
+  if (before !== after){
+    if (currentPanel === 'paper') renderPaper();
+    if (currentPanel === 'fish') renderFish();
+  }
+}
+
+function renderCurrent(){
+  if (currentPanel === 'fish') renderFish();
+  else renderPaper();
 }
 
 function renderPaper(){
   const keepText = (document.getElementById('noteText') || {}).value || '';
   const keepName = (document.getElementById('noteName') || {}).value || '';
-  const notes = notesCache.slice().sort((a, b) => (b.ts || 0) - (a.ts || 0));
+  const notes = notesCache.filter(n => (n.kind || 'note') !== 'word').sort((a, b) => (b.ts || 0) - (a.ts || 0));
   let html = '';
 
   html += `
@@ -977,7 +1115,7 @@ function fmtSec(s){
 
 function renderSongs(){
   if (!SONGS.length){
-    sBody.innerHTML = emptyBlock('歌单还空着', '把唱过的歌告诉我，我一条条填进来');
+    sBody.innerHTML = emptyBlock('周边还空着', '有想上的周边、海报、立牌，告诉我我放上来');
     return;
   }
   let html = `<div class="songlist" id="songList">`;
@@ -1094,7 +1232,7 @@ audio.addEventListener('ended', () => {
 /* ---------- 7. 回放 ---------- */
 function renderVideos(){
   if (!VIDEOS.length){
-    sBody.innerHTML = emptyBlock('回放还没有', '直播回放或作品链接给我，我放上来');
+    sBody.innerHTML = emptyBlock('片段还没有', '把想看的直播片段或链接给我，我放上来');
     return;
   }
   let html = `<div class="videos">`;
@@ -1133,7 +1271,7 @@ document.getElementById('pwdOk').addEventListener('click', () => {
     adminPwd = v;
     sessionStorage.setItem(LS_ADMIN, v);
     closeModal();
-    renderPaper();
+    renderCurrent();
     toast('主播模式已开启');
   } else {
     toast('口令不对，再想想');
