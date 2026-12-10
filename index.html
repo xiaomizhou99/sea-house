@@ -163,7 +163,7 @@ body{
 
 /* 台词气泡 */
 .speech{
-  position:absolute;left:50%;top:2%;transform:translate(-50%,6px) scale(.96);
+  position:absolute;left:50%;top:13%;transform:translate(-50%,6px) scale(.96);
   max-width:78%;padding:9px 16px;border-radius:16px;
   background:rgba(8,34,46,.82);border:1px solid rgba(140,235,255,.3);
   backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
@@ -173,6 +173,13 @@ body{
   opacity:0;pointer-events:none;transition:.45s cubic-bezier(.3,.9,.3,1);z-index:6;
 }
 .speech.show{opacity:1;transform:translate(-50%,0) scale(1)}
+
+.welcome{
+  position:absolute;left:50%;top:3%;transform:translate(-50%,0);
+  font-family:"Noto Serif SC",serif;font-size:14px;letter-spacing:.28em;
+  color:rgba(200,240,255,.82);text-shadow:0 0 16px rgba(120,225,255,.5);
+  white-space:nowrap;pointer-events:none;z-index:5;
+}
 
 /* ================= 泡泡入口 ================= */
 .orb{
@@ -513,7 +520,7 @@ body{
   <div class="topbar">
     <div class="brand">
       <h1>深 海 小 屋</h1>
-      <p>UNDER THE SEA</p>
+      <p>深海世界</p>
     </div>
     <div class="bgm" id="bgmBtn"><span class="dot"></span><span>海底氛围</span></div>
   </div>
@@ -524,6 +531,7 @@ body{
     <div class="ring"></div>
 
     <div class="speech" id="speech"></div>
+    <div class="welcome" id="welcome">欢迎潜入海底</div>
 
     <div class="figures" id="figures">
       <img id="fig0" alt="" class="show">
@@ -763,7 +771,7 @@ function esc(s){
 }
 
 function cloudBadge(){
-  if (cloudState === 'ok') return '<span style="color:rgba(140,235,200,.75)">● 云端已连接 · 所有人都能看到</span>';
+  if (cloudState === 'ok') return '<span style="color:rgba(140,235,200,.75)">● 已连接海底世界</span>';
   if (cloudState === 'offline') return '<span style="color:rgba(255,180,190,.72)">● 暂时连不上云端 · 仅本机可见</span>';
   return '<span style="opacity:.5">● 正在连接海底…</span>';
 }
@@ -1343,9 +1351,7 @@ const HERO = ["data:image/webp;base64,UklGRvTIAABXRUJQVlA4WAoAAAAQAAAAbAEAfQQAQU
 HERO.forEach((src, i) => { if (figs[i]) figs[i].src = src; });
 
 /* 首次进入光源扫过 */
-window.addEventListener('load', () => {
-  setTimeout(() => say('欢迎潜到海底来。'), 1200);
-});
+
 </script>
 </body>
 </html>
