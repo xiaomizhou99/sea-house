@@ -700,6 +700,7 @@ const SONGS = [];
 /* ---------- 深海集卡（文字占位卡面，进度存本机） ---------- */
 const DAILY_DRAWS = 3;
 const LS_GACHA = 'deepsea_gacha';
+const LS_FEED_NAME = 'deepsea_feed_name';
 const GACHA_CARDS = [
   { id: 1, name: '潮声回响', rarity: 'N',   c1: '#3d6a7a', c2: '#244554', weight: 30 },
   { id: 2, name: '碎月鳞光', rarity: 'N',   c1: '#4a6f86', c2: '#2a4658', weight: 30 },
@@ -1361,6 +1362,10 @@ function startFeed(){
 
   const arena = stage.querySelector('#feedArena');
   const player = stage.querySelector('#feedPlayer');
+  const nameInput = stage.querySelector('#feedName');
+  let savedName = '';
+  try { savedName = localStorage.getItem(LS_FEED_NAME) || ''; } catch(e){}
+  nameInput.value = savedName;
   const inst = {
     raf: 0, running: true, gifts: [],
     score: 0, catch: 0, speed: 2.3, interval: 1150,
@@ -1386,7 +1391,8 @@ function startFeed(){
   stage.querySelector('#feedRetry').addEventListener('click', startFeed);
   stage.querySelector('#feedSubmit').addEventListener('click', async () => {
     if (inst.submitted) return;
-    const name = stage.querySelector('#feedName').value.trim() || '深海小鱼';
+    const name = nameInput.value.trim() || savedName || '深海小鱼';
+    try { localStorage.setItem(LS_FEED_NAME, name); } catch(e){}
     const ok = await feedSubmitScore(name, inst.score);
     if (ok){ inst.submitted = true; toast('成绩已上榜'); renderFeedBoard(stage); }
     else toast('提交失败，稍后再试');
