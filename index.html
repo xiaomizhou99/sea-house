@@ -402,6 +402,67 @@ body{
 }
 .songitem .play svg{width:11px;height:11px}
 
+/* 深海集卡 */
+.gacha{margin-top:14px;padding-top:14px;border-top:1px solid rgba(140,225,245,.12)}
+.gacha-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:11px}
+.gacha-head b{font-size:13px;letter-spacing:.18em;color:#e4f8ff;font-weight:600}
+.gacha-head span{font-size:10px;color:rgba(160,215,235,.5)}
+.ggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gcard{
+  position:relative;aspect-ratio:3/4;border-radius:14px;padding:10px 8px;
+  display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;
+  border:1px solid rgba(160,235,255,.22);box-shadow:0 8px 20px rgba(0,15,25,.4);
+}
+.gcard b{font-size:11.5px;color:#f2fbff;letter-spacing:.05em;line-height:1.4}
+.gcard em{font-style:normal;font-size:9px;letter-spacing:.16em;color:rgba(230,250,255,.75)}
+.gcard.locked{background:rgba(14,38,50,.55);border-style:dashed;gap:4px}
+.gcard.locked .q{font-size:18px;color:rgba(170,220,235,.35)}
+.gcard.locked small{font-size:10px;color:rgba(160,210,225,.3)}
+.gcard.locked em{color:rgba(160,210,225,.3)}
+.gdraw{
+  margin-top:14px;width:100%;padding:12px 0;border-radius:999px;cursor:pointer;border:1px solid rgba(150,235,255,.3);
+  background:linear-gradient(160deg,rgba(40,110,135,.55),rgba(18,52,70,.6));color:#eafaff;
+  font-size:13px;letter-spacing:.2em;transition:.25s;
+}
+.gdraw:active{transform:scale(.97)}
+.gdraw:disabled{opacity:.4;cursor:default}
+
+/* 喂饱小鱼 */
+.feed-entry{margin-top:14px;padding-top:14px;border-top:1px solid rgba(140,225,245,.12);display:flex;align-items:center;gap:12px}
+.fe-left{flex:1 1 auto;min-width:0}
+.fe-left b{display:block;font-size:13px;letter-spacing:.16em;color:#e4f8ff;font-weight:600}
+.fe-left small{display:block;font-size:10px;color:rgba(160,215,235,.5);margin-top:4px}
+.fe-hint{font-size:9px;color:rgba(150,205,225,.4);letter-spacing:.05em;margin-top:5px;line-height:1.6}
+.fe-btn{flex:0 0 auto;padding:10px 16px;border-radius:999px;border:1px solid rgba(150,235,255,.3);background:linear-gradient(160deg,rgba(40,110,135,.55),rgba(18,52,70,.6));color:#eafaff;font-size:12px;letter-spacing:.14em;cursor:pointer;transition:.25s}
+.fe-btn:active{transform:scale(.96)}
+.fe-btn.ghost{background:rgba(20,55,72,.4);margin-top:10px}
+
+.feed-stage{position:relative;margin-top:14px;padding-top:12px;border-top:1px solid rgba(140,225,245,.12)}
+.feed-hud{display:flex;justify-content:space-between;font-size:11px;color:rgba(180,230,245,.7);letter-spacing:.1em;padding:0 2px 8px}
+.feed-hud b{color:#ffe6ef;font-size:13px}
+.feed-arena{position:relative;height:300px;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,rgba(16,48,64,.5),rgba(8,28,40,.55));border:1px solid rgba(140,225,245,.14)}
+.feed-player{position:absolute;bottom:10px;width:56px;height:70px;pointer-events:none;z-index:3}
+.feed-q{width:100%;height:100%}
+.ggift{position:absolute;width:44px;height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2}
+.gg-emoji{font-size:24px;line-height:1}
+.gg-val{font-size:8px;color:rgba(220,245,255,.7);letter-spacing:.05em}
+
+.feed-overlay{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:rgba(5,20,30,.72);backdrop-filter:blur(4px)}
+.fo-card{width:86%;max-width:300px;background:linear-gradient(160deg,rgba(22,58,76,.95),rgba(10,32,46,.95));border:1px solid rgba(150,235,255,.22);border-radius:18px;padding:18px 16px;text-align:center}
+.fo-card > b{font-size:15px;letter-spacing:.18em;color:#eafaff}
+.fo-total{margin:10px 0;font-size:12px;color:rgba(180,230,245,.75)}
+.fo-total b{color:#ffe6ef;font-size:18px}
+#feedName{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1px solid rgba(140,225,245,.25);background:rgba(8,30,42,.7);color:#eafaff;font-size:12px;outline:none;margin-bottom:10px}
+#feedName::placeholder{color:rgba(160,210,225,.35)}
+.fo-board{margin:12px 0 4px;max-height:150px;overflow-y:auto;text-align:left}
+.fb-title{font-size:10px;color:rgba(160,215,235,.5);letter-spacing:.16em;margin-bottom:8px}
+.fb-row{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:10px;background:rgba(14,40,54,.5)}
+.fb-row + .fb-row{margin-top:6px}
+.fb-rank{flex:0 0 26px;font-size:12px;color:#eafaff}
+.fb-name{flex:1 1 auto;font-size:12px;color:#e4f8ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fb-score{flex:0 0 auto;font-size:11px;color:#ffd6e5}
+.fb-empty{text-align:center;font-size:11px;color:rgba(160,210,225,.35);padding:18px 0}
+
 .miniplayer{
   position:relative;z-index:4;flex:0 0 auto;padding:11px 20px 13px;
   background:linear-gradient(180deg,rgba(30,18,28,.6),rgba(6,22,34,.96));
@@ -635,6 +696,28 @@ body{
 const BGM_URL = "";
 
 const SONGS = [];
+
+/* ---------- 深海集卡（文字占位卡面，进度存本机） ---------- */
+const DAILY_DRAWS = 3;
+const LS_GACHA = 'deepsea_gacha';
+const GACHA_CARDS = [
+  { id: 1, name: '潮声回响', rarity: 'N',   c1: '#3d6a7a', c2: '#244554', weight: 30 },
+  { id: 2, name: '碎月鳞光', rarity: 'N',   c1: '#4a6f86', c2: '#2a4658', weight: 30 },
+  { id: 3, name: '水母轻语', rarity: 'R',   c1: '#7a6a9e', c2: '#463a66', weight: 20 },
+  { id: 4, name: '珊瑚藏梦', rarity: 'R',   c1: '#9e6a7a', c2: '#5a3a48', weight: 20 },
+  { id: 5, name: '深海孤星', rarity: 'SR',  c1: '#5a6aae', c2: '#33406e', weight: 12 },
+  { id: 6, name: '狐临秘境', rarity: 'SSR', c1: '#b89a5a', c2: '#5a4a2a', weight: 8  },
+];
+
+/* ---------- 喂饱小鱼：掉落礼物与分值 ---------- */
+const FEED_GIFTS = [
+  { id: 'heart', emoji: '❤️', label: '小心心',   value: 1,  weight: 34 },
+  { id: 'car',   emoji: '🏎️', label: '跑车',     value: 5,  weight: 26 },
+  { id: 'plane', emoji: '✈️', label: '飞机',     value: 10, weight: 18 },
+  { id: 'cupid', emoji: '🏹', label: '心动丘比特', value: 15, weight: 11 },
+  { id: 'rose',  emoji: '🌹', label: '星际玫瑰', value: 20, weight: 7  },
+  { id: 'carn',  emoji: '🎪', label: '嘉年华',   value: 30, weight: 4  },
+];
 
 const VIDEOS = [];
 
@@ -872,7 +955,7 @@ function renderFish(){
 
   if (adminMode){
     html += `<div class="composer">
-      <textarea id="wordText" maxlength="300" placeholder="写下想对小鱼们说的话…">${esc(keepText)}</textarea>
+      <textarea id="wordText" maxlength="300" placeholder="写下想和大家说……">${esc(keepText)}</textarea>
       <div class="row">
         <span style="font-size:10.5px;color:rgba(160,215,235,.5);align-self:center">🐟 署名 他</span>
         <button class="btn-throw" id="wordBtn">发出去</button>
@@ -1124,6 +1207,8 @@ function fmtSec(s){
 function renderSongs(){
   if (!SONGS.length){
     sBody.innerHTML = emptyBlock('周边还空着', '有想上的周边、海报、立牌，告诉我我放上来');
+    renderGacha();
+    renderFeedEntry();
     return;
   }
   let html = `<div class="songlist" id="songList">`;
@@ -1151,6 +1236,272 @@ function renderSongs(){
   mountMiniPlayer();
   // 恢复已在播放的状态
   if (playingIdx >= 0){ refreshSongUI(); }
+  renderGacha();
+  renderFeedEntry();
+}
+
+/* ---------- 深海集卡 ---------- */
+function loadGacha(){
+  let st = null;
+  try { st = JSON.parse(localStorage.getItem(LS_GACHA) || 'null'); } catch(e){ st = null; }
+  const today = new Date().toISOString().slice(0, 10);
+  if (!st || st.date !== today){ st = { date: today, left: DAILY_DRAWS, owned: [] }; }
+  if (!Array.isArray(st.owned)) st.owned = [];
+  return st;
+}
+function saveGacha(st){ try { localStorage.setItem(LS_GACHA, JSON.stringify(st)); } catch(e){} }
+function drawCard(st){
+  const total = GACHA_CARDS.reduce((a, c) => a + c.weight, 0);
+  let r = Math.random() * total, pick = GACHA_CARDS[0];
+  for (const c of GACHA_CARDS){ r -= c.weight; if (r <= 0){ pick = c; break; } }
+  if (!st.owned.includes(pick.id)) st.owned.push(pick.id);
+  st.left--;
+  return pick;
+}
+function renderGacha(){
+  const st = loadGacha();
+  const old = sBody.querySelector('.gacha');
+  if (old) old.remove();
+  const owned = new Set(st.owned);
+  const total = GACHA_CARDS.length;
+  const cards = GACHA_CARDS.map(c => {
+    const got = owned.has(c.id);
+    if (!got) return `<div class="gcard locked"><span class="q">？</span><small>？？？</small><em>${c.rarity}</em></div>`;
+    return `<div class="gcard" style="background:linear-gradient(150deg,${c.c1},${c.c2})"><b>${esc(c.name)}</b><em>${c.rarity}</em></div>`;
+  }).join('');
+  const block = document.createElement('div');
+  block.className = 'gacha';
+  block.innerHTML = `
+    <div class="gacha-head">
+      <b>深海集卡</b>
+      <span>已收集 ${owned.size}/${total} · 今日剩余 ${st.left} 抽</span>
+    </div>
+    <div class="ggrid">${cards}</div>
+    <button id="gachaDraw" class="gdraw" ${st.left <= 0 ? 'disabled' : ''}>${st.left > 0 ? '抽一次' : '今日已抽完，明天再来'}</button>`;
+  sBody.appendChild(block);
+  const btn = block.querySelector('#gachaDraw');
+  btn.addEventListener('click', () => {
+    const s = loadGacha();
+    if (s.left <= 0) return;
+    const card = drawCard(s);
+    saveGacha(s);
+    toast(`抽到「${card.name}」（${card.rarity}）`);
+    renderGacha();
+  });
+}
+
+/* ================= 喂饱小鱼小游戏 ================= */
+let feed = null;
+const FEED_QSVG = `<svg viewBox="0 0 80 100" class="feed-q">
+  <path d="M18 30 L13 8 L35 21 Z" fill="#f3a9c1"/>
+  <path d="M62 30 L67 8 L45 21 Z" fill="#f3a9c1"/>
+  <path d="M20 27 L17 13 L31 21 Z" fill="#ffd9e6"/>
+  <path d="M60 27 L63 13 L49 21 Z" fill="#ffd9e6"/>
+  <circle cx="40" cy="40" r="22" fill="#fff3f6"/>
+  <path d="M19 38 Q20 20 40 19 Q60 20 61 38 Q55 27 40 27 Q25 27 19 38 Z" fill="#f6c9da"/>
+  <circle cx="32" cy="41" r="2.6" fill="#3a2f36"/>
+  <circle cx="48" cy="41" r="2.6" fill="#3a2f36"/>
+  <ellipse cx="26" cy="47" rx="3.2" ry="2" fill="#f7b8c8" opacity=".8"/>
+  <ellipse cx="54" cy="47" rx="3.2" ry="2" fill="#f7b8c8" opacity=".8"/>
+  <path d="M36 48 Q40 51 44 48" stroke="#c98aa0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  <path d="M28 62 Q40 56 52 62 L57 93 L23 93 Z" fill="#d7ecf4"/>
+  <path d="M28 62 Q40 56 52 62 L53 74 Q40 69 27 74 Z" fill="#bcd9e6"/>
+</svg>`;
+
+function feedPickGift(){
+  const total = FEED_GIFTS.reduce((a, c) => a + c.weight, 0);
+  let r = Math.random() * total, pick = FEED_GIFTS[0];
+  for (const g of FEED_GIFTS){ r -= g.weight; if (r <= 0){ pick = g; break; } }
+  return pick;
+}
+
+function renderFeedEntry(){
+  const old = sBody.querySelector('.feed-entry');
+  if (old) old.remove();
+  const el = document.createElement('div');
+  el.className = 'feed-entry';
+  el.innerHTML = `
+    <div class="fe-left">
+      <b>喂饱小鱼</b>
+      <small>接住掉落的礼物，漏掉任何一个就结束</small>
+      <div class="fe-hint">小心心 1 · 跑车 5 · 飞机 10 · 丘比特 15 · 星际玫瑰 20 · 嘉年华 30</div>
+    </div>
+    <button class="fe-btn" id="feedStart">开始游戏</button>`;
+  sBody.appendChild(el);
+  el.querySelector('#feedStart').addEventListener('click', startFeed);
+}
+
+function startFeed(){
+  const entry = sBody.querySelector('.feed-entry');
+  if (entry) entry.style.display = 'none';
+  const oldStage = sBody.querySelector('.feed-stage');
+  if (oldStage) oldStage.remove();
+
+  const stage = document.createElement('div');
+  stage.className = 'feed-stage';
+  stage.innerHTML = `
+    <div class="feed-hud">
+      <span>分数 <b id="feedScore">0</b></span>
+      <span>接住 <b id="feedCatch">0</b></span>
+    </div>
+    <div class="feed-arena" id="feedArena">
+      <div class="feed-player" id="feedPlayer">${FEED_QSVG}</div>
+    </div>
+    <div class="feed-overlay" id="feedOverlay" style="display:none">
+      <div class="fo-card">
+        <b>游戏结束</b>
+        <div class="fo-total">总分 <b id="feedTotal">0</b></div>
+        <input id="feedName" maxlength="12" placeholder="填个昵称上榜" />
+        <button id="feedSubmit" class="fe-btn">提交成绩</button>
+        <div class="fo-board" id="feedBoard"></div>
+        <button id="feedRetry" class="fe-btn ghost">再玩一次</button>
+      </div>
+    </div>`;
+  sBody.appendChild(stage);
+
+  const arena = stage.querySelector('#feedArena');
+  const player = stage.querySelector('#feedPlayer');
+  const inst = {
+    raf: 0, running: true, gifts: [],
+    score: 0, catch: 0, speed: 2.3, interval: 1150,
+    px: arena.clientWidth / 2, keys: { left: false, right: false },
+    arena, player, stage,
+    scoreEl: stage.querySelector('#feedScore'),
+    catchEl: stage.querySelector('#feedCatch'),
+    submitted: false
+  };
+  feed = inst;
+
+  arena.addEventListener('pointermove', e => {
+    const rect = arena.getBoundingClientRect();
+    inst.px = Math.max(24, Math.min(rect.width - 24, e.clientX - rect.left));
+  });
+  window.addEventListener('keydown', feedKeyDown);
+  window.addEventListener('keyup', feedKeyUp);
+
+  inst.last = performance.now();
+  inst.spawnAt = inst.last + 500;
+  inst.raf = requestAnimationFrame(loopFeed);
+
+  stage.querySelector('#feedRetry').addEventListener('click', startFeed);
+  stage.querySelector('#feedSubmit').addEventListener('click', async () => {
+    if (inst.submitted) return;
+    const name = stage.querySelector('#feedName').value.trim() || '深海小鱼';
+    const ok = await feedSubmitScore(name, inst.score);
+    if (ok){ inst.submitted = true; toast('成绩已上榜'); renderFeedBoard(stage); }
+    else toast('提交失败，稍后再试');
+  });
+  renderFeedBoard(stage);
+}
+
+function feedKeyDown(e){ if (!feed) return; if (e.key === 'ArrowLeft') feed.keys.left = true; if (e.key === 'ArrowRight') feed.keys.right = true; }
+function feedKeyUp(e){ if (!feed) return; if (e.key === 'ArrowLeft') feed.keys.left = false; if (e.key === 'ArrowRight') feed.keys.right = false; }
+
+function spawnFeedGift(inst){
+  const g = feedPickGift();
+  const arenaW = inst.arena.clientWidth;
+  const el = document.createElement('div');
+  el.className = 'ggift';
+  el.innerHTML = `<span class="gg-emoji">${g.emoji}</span><span class="gg-val">${g.value}</span>`;
+  const x = Math.random() * (arenaW - 44);
+  el.style.left = x + 'px';
+  el.style.top = '-40px';
+  inst.arena.appendChild(el);
+  inst.gifts.push({ el, x, y: -40, value: g.value, emoji: g.emoji });
+}
+
+function loopFeed(now){
+  const inst = feed;
+  if (!inst || !inst.running) return;
+  const arenaW = inst.arena.clientWidth;
+  const arenaH = inst.arena.clientHeight;
+  let dt = (now - inst.last) / 16.7;
+  inst.last = now;
+  if (dt > 3) dt = 3;
+
+  if (inst.keys.left)  inst.px -= 6 * dt;
+  if (inst.keys.right) inst.px += 6 * dt;
+  inst.px = Math.max(24, Math.min(arenaW - 24, inst.px));
+  inst.player.style.left = (inst.px - 28) + 'px';
+
+  if (now >= inst.spawnAt){
+    spawnFeedGift(inst);
+    inst.interval = Math.max(560, inst.interval - 14);
+    inst.speed = Math.min(4.2, inst.speed + 0.03);
+    inst.spawnAt = now + inst.interval;
+  }
+
+  const playerW = 56, giftW = 44;
+  for (let i = inst.gifts.length - 1; i >= 0; i--){
+    const g = inst.gifts[i];
+    g.y += inst.speed * dt;
+    g.el.style.top = g.y + 'px';
+    if (g.y >= arenaH - 64){
+      const gCenter = g.x + giftW / 2;
+      const dx = Math.abs(gCenter - inst.px);
+      if (dx < (playerW + giftW) / 2){
+        inst.score += g.value;
+        inst.catch += 1;
+        inst.scoreEl.textContent = inst.score;
+        inst.catchEl.textContent = inst.catch;
+        g.el.remove();
+        inst.gifts.splice(i, 1);
+      } else {
+        endFeed();
+        return;
+      }
+    }
+  }
+  inst.raf = requestAnimationFrame(loopFeed);
+}
+
+function endFeed(){
+  const inst = feed;
+  if (!inst) return;
+  inst.running = false;
+  cancelAnimationFrame(inst.raf);
+  window.removeEventListener('keydown', feedKeyDown);
+  window.removeEventListener('keyup', feedKeyUp);
+  inst.gifts.forEach(g => g.el.remove());
+  inst.gifts = [];
+  const stage = inst.stage;
+  stage.querySelector('#feedTotal').textContent = inst.score;
+  stage.querySelector('#feedOverlay').style.display = 'flex';
+  renderFeedBoard(stage);
+}
+
+async function feedSubmitScore(name, score){
+  try {
+    const r = await fetch(SB_URL + '/rest/v1/rpc/feed_submit', {
+      method: 'POST',
+      headers: Object.assign({ 'Content-Type': 'application/json' }, SB_HEAD),
+      body: JSON.stringify({ p_name: name, p_score: score })
+    });
+    return r.ok;
+  } catch(e){ return false; }
+}
+
+async function feedLoadBoard(){
+  try {
+    const r = await fetch(SB_URL + '/rest/v1/rpc/feed_leaderboard', { headers: SB_HEAD });
+    if (r.ok) return await r.json();
+  } catch(e){}
+  return [];
+}
+
+async function renderFeedBoard(stage){
+  const board = stage.querySelector('#feedBoard');
+  const list = await feedLoadBoard();
+  if (!list.length){
+    board.innerHTML = `<div class="fb-empty">还没有成绩，来当第一个</div>`;
+    return;
+  }
+  const rows = list.map((it, i) => {
+    const rank = i + 1;
+    const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : rank;
+    return `<div class="fb-row"><span class="fb-rank">${medal}</span><span class="fb-name">${esc(it.name)}</span><span class="fb-score">${it.score} 分</span></div>`;
+  }).join('');
+  board.innerHTML = `<div class="fb-title">本周排行</div>${rows}`;
 }
 
 /* 播放条挂在面板底部（不随列表滚动） */
